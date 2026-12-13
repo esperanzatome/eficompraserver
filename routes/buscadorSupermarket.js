@@ -62,7 +62,7 @@ app.post('/buscadorSupermarket', async (req, res) => {
       RADIO_KM
     ];
 
-    const [rows] = await pool.query(query, params);
+ const [rows] = await connection.promise().query(query, params);
 
     const combinacionVista = new Set();
     const resultadoFinal = [];
